@@ -7,6 +7,7 @@ interface StatisticsData {
   promptCategories: number;
   prompts: number;
   webs: number;
+  webCategories: number;
 }
 
 const Dashboard = () => {
@@ -16,16 +17,18 @@ const Dashboard = () => {
   useEffect(() => {
     const fetchStatistics = async () => {
       try {
-        const [promptCategoriesResponse, promptsResponse, websResponse] = await Promise.all([
+        const [promptCategoriesResponse, promptsResponse, websResponse, webCategoriesResponse] = await Promise.all([
           supabase.from('prompt_categories').select('*', { count: 'exact', head: true }),
           supabase.from('prompts').select('*', { count: 'exact', head: true }),
-          supabase.from('webs').select('*', { count: 'exact', head: true })
+          supabase.from('webs').select('*', { count: 'exact', head: true }),
+          supabase.from('web_categories').select('*', { count: 'exact', head: true })
         ]);
 
         setStatistics({
           promptCategories: promptCategoriesResponse.count || 0,
           prompts: promptsResponse.count || 0,
-          webs: websResponse.count || 0
+          webs: websResponse.count || 0,
+          webCategories: webCategoriesResponse.count || 0
         });
       } catch (error) {
         console.error('Error fetching statistics:', error);
@@ -56,9 +59,18 @@ const Dashboard = () => {
           <h1 className="text-4xl font-bold text-center text-foreground">Asisten Guru</h1>
         </header>
 
-        <div className="grid gap-4 md:grid-cols-3">
+        <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
           {loading ? (
             <>
+              <Card>
+                <CardHeader>
+                  <Skeleton className="h-4 w-32" />
+                </CardHeader>
+                <CardContent>
+                  <Skeleton className="h-8 w-16 mb-2" />
+                  <Skeleton className="h-3 w-24" />
+                </CardContent>
+              </Card>
               <Card>
                 <CardHeader>
                   <Skeleton className="h-4 w-32" />
@@ -103,6 +115,11 @@ const Dashboard = () => {
                 title="Jumlah Web AI" 
                 value={statistics?.webs || 0}
                 description="Total website AI terdaftar"
+              />
+              <StatCard 
+                title="Jumlah Kategori Web" 
+                value={statistics?.webCategories || 0}
+                description="Total kategori web tersedia"
               />
             </>
           )}
