@@ -59,7 +59,7 @@ const Dashboard = () => {
           <h1 className="text-4xl font-bold text-center text-foreground">Asisten Guru</h1>
         </header>
 
-        <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+        <div className="grid gap-4 grid-cols-2">
           {loading ? (
             <>
               <Card>
@@ -107,6 +107,11 @@ const Dashboard = () => {
                 description="Total kategori prompt tersedia"
               />
               <StatCard 
+                title="Jumlah Kategori Web" 
+                value={statistics?.webCategories || 0}
+                description="Total kategori web tersedia"
+              />
+              <StatCard 
                 title="Jumlah Prompt AI" 
                 value={statistics?.prompts || 0}
                 description="Total prompt AI dalam database"
@@ -115,11 +120,6 @@ const Dashboard = () => {
                 title="Jumlah Web AI" 
                 value={statistics?.webs || 0}
                 description="Total website AI terdaftar"
-              />
-              <StatCard 
-                title="Jumlah Kategori Web" 
-                value={statistics?.webCategories || 0}
-                description="Total kategori web tersedia"
               />
             </>
           )}
