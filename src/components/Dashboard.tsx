@@ -1,7 +1,12 @@
 import { useEffect, useState } from "react";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
+import { Button } from "@/components/ui/button";
+import { LogOut } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
+import { useAuth } from "@/hooks/useAuth";
+import { useNavigate } from "react-router-dom";
+import { useToast } from "@/hooks/use-toast";
 
 interface StatisticsData {
   promptCategories: number;
@@ -13,6 +18,26 @@ interface StatisticsData {
 const Dashboard = () => {
   const [statistics, setStatistics] = useState<StatisticsData | null>(null);
   const [loading, setLoading] = useState(true);
+  const { signOut } = useAuth();
+  const navigate = useNavigate();
+  const { toast } = useToast();
+
+  const handleLogout = async () => {
+    try {
+      await signOut();
+      toast({
+        title: "Logout Berhasil",
+        description: "Anda telah keluar dari sistem.",
+      });
+      navigate('/login');
+    } catch (error) {
+      toast({
+        title: "Logout Gagal",
+        description: "Terjadi kesalahan saat logout.",
+        variant: "destructive",
+      });
+    }
+  };
 
   useEffect(() => {
     const fetchStatistics = async () => {
@@ -55,8 +80,17 @@ const Dashboard = () => {
   return (
     <div className="min-h-screen bg-background">
       <div className="container mx-auto px-4 py-8">
-        <header className="mb-8">
-          <h1 className="text-4xl font-bold text-center text-foreground">Asisten Guru</h1>
+        <header className="mb-8 flex justify-between items-center">
+          <h1 className="text-4xl font-bold text-foreground">Asisten Guru</h1>
+          <Button 
+            onClick={handleLogout}
+            variant="outline"
+            size="sm"
+            className="flex items-center gap-2"
+          >
+            <LogOut className="h-4 w-4" />
+            Logout
+          </Button>
         </header>
 
         <div className="grid gap-4 grid-cols-2">
