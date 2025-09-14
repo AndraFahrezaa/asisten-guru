@@ -38,8 +38,13 @@ All colors MUST be HSL.
 
     --radius: 0.5rem;
     
-    --gradient-hero: linear-gradient(135deg, hsl(258, 89%, 21%), hsl(214, 100%, 59%));
-    --gradient-footer: linear-gradient(135deg, hsl(258, 89%, 18%), hsl(214, 100%, 55%));
+    --gradient-hero: linear-gradient(135deg, #6a11cb, #2575fc);
+    --gradient-card: linear-gradient(135deg, #7b2ff7, #4facfe);
+    --gradient-footer: linear-gradient(135deg, #4a148c, #1a237e);
+    --button-purple: #6a11cb;
+    --button-purple-hover: #7c3aed;
+    --button-blue: #2575fc;
+    --button-blue-hover: #3b82f6;
 
     --sidebar-background: 0 0% 98%;
 
