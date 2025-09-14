@@ -18,7 +18,7 @@ const Login = () => {
   // Redirect authenticated users to dashboard
   useEffect(() => {
     if (user) {
-      navigate('/');
+      navigate('/dashboard');
     }
   }, [user, navigate]);
 
@@ -39,7 +39,7 @@ const Login = () => {
         title: "Login Berhasil",
         description: "Selamat datang di Asisten Guru!",
       });
-      navigate('/');
+      navigate('/dashboard');
     }
     
     setLoading(false);
