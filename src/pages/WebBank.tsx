@@ -84,19 +84,21 @@ const WebBank = () => {
 
   if (loading) {
     return (
-      <div className="container mx-auto px-4 py-8">
-        <h1 className="text-3xl font-bold mb-6">Bank Web AI</h1>
-        <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-          {[...Array(6)].map((_, i) => (
-            <Card key={i}>
-              <CardHeader>
-                <Skeleton className="h-5 w-32" />
-              </CardHeader>
-              <CardContent>
-                <Skeleton className="h-4 w-full" />
-              </CardContent>
-            </Card>
-          ))}
+      <div className="min-h-screen" style={{ background: 'var(--gradient-hero)' }}>
+        <div className="container mx-auto px-4 py-8">
+          <h1 className="text-3xl font-bold mb-6 text-white">Bank Web AI</h1>
+          <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+            {[...Array(6)].map((_, i) => (
+              <Card key={i} style={{ background: 'var(--card-transparent)', border: 'none', backdropFilter: 'blur(10px)' }}>
+                <CardHeader>
+                  <Skeleton className="h-5 w-32" />
+                </CardHeader>
+                <CardContent>
+                  <Skeleton className="h-4 w-full" />
+                </CardContent>
+              </Card>
+            ))}
+          </div>
         </div>
       </div>
     );
@@ -104,99 +106,119 @@ const WebBank = () => {
 
   if (selectedCategory) {
     return (
-      <div className="container mx-auto px-4 py-8">
-        <div className="flex items-center gap-4 mb-6">
-          <Button variant="outline" size="sm" onClick={handleBackToCategories}>
-            <ArrowLeft className="h-4 w-4 mr-2" />
-            Kembali ke Kategori
-          </Button>
-          <h1 className="text-3xl font-bold">Websites - {selectedCategory.name}</h1>
-        </div>
+      <div className="min-h-screen" style={{ background: 'var(--gradient-hero)' }}>
+        <div className="container mx-auto px-4 py-8">
+          <div className="flex items-center gap-4 mb-6">
+            <Button 
+              size="sm" 
+              onClick={handleBackToCategories}
+              className="text-white border-white/30"
+              style={{ backgroundColor: 'var(--card-transparent)', backdropFilter: 'blur(10px)' }}
+              onMouseEnter={(e) => e.currentTarget.style.backgroundColor = 'var(--card-transparent-hover)'}
+              onMouseLeave={(e) => e.currentTarget.style.backgroundColor = 'var(--card-transparent)'}
+            >
+              <ArrowLeft className="h-4 w-4 mr-2" />
+              Kembali ke Kategori
+            </Button>
+            <h1 className="text-3xl font-bold text-white">Websites - {selectedCategory.name}</h1>
+          </div>
 
         {websLoading ? (
-          <div className="grid gap-4">
-            {[...Array(3)].map((_, i) => (
-              <Card key={i}>
-                <CardHeader>
-                  <Skeleton className="h-5 w-48" />
-                </CardHeader>
-                <CardContent>
-                  <Skeleton className="h-4 w-full mb-2" />
-                  <Skeleton className="h-4 w-3/4 mb-2" />
-                  <Skeleton className="h-4 w-32" />
-                </CardContent>
-              </Card>
-            ))}
-          </div>
-        ) : webs.length === 0 ? (
-          <Card>
-            <CardContent className="text-center py-8">
-              <Globe className="h-12 w-12 mx-auto mb-4 text-muted-foreground" />
-              <p className="text-muted-foreground">Belum ada website dalam kategori ini</p>
-            </CardContent>
-          </Card>
-        ) : (
-          <div className="grid gap-4">
-            {webs.map((web) => (
-              <Card key={web.id} className="hover:shadow-md transition-shadow">
-                <CardHeader>
-                  <CardTitle className="text-lg">{web.title || 'Untitled Website'}</CardTitle>
-                </CardHeader>
-                <CardContent>
-                  <p className="text-muted-foreground mb-4">{web.description}</p>
-                  {web.url && (
-                    <a
-                      href={formatUrl(web.url)}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 text-primary hover:underline"
-                    >
-                      <ExternalLink className="h-4 w-4" />
-                      Kunjungi Website
-                    </a>
-                  )}
-                </CardContent>
-              </Card>
-            ))}
-          </div>
-        )}
+            <div className="grid gap-4">
+              {[...Array(3)].map((_, i) => (
+                <Card key={i} style={{ background: 'var(--card-transparent)', border: 'none', backdropFilter: 'blur(10px)' }}>
+                  <CardHeader>
+                    <Skeleton className="h-5 w-48" />
+                  </CardHeader>
+                  <CardContent>
+                    <Skeleton className="h-4 w-full mb-2" />
+                    <Skeleton className="h-4 w-3/4 mb-2" />
+                    <Skeleton className="h-4 w-32" />
+                  </CardContent>
+                </Card>
+              ))}
+            </div>
+          ) : webs.length === 0 ? (
+            <Card style={{ background: 'var(--card-transparent)', border: 'none', backdropFilter: 'blur(10px)' }}>
+              <CardContent className="text-center py-8">
+                <Globe className="h-12 w-12 mx-auto mb-4 text-white/70" />
+                <p className="text-white/70">Belum ada website dalam kategori ini</p>
+              </CardContent>
+            </Card>
+          ) : (
+            <div className="grid gap-4">
+              {webs.map((web) => (
+                <Card 
+                  key={web.id} 
+                  className="transition-shadow"
+                  style={{ background: 'var(--card-transparent)', border: 'none', backdropFilter: 'blur(10px)' }}
+                  onMouseEnter={(e) => e.currentTarget.style.backgroundColor = 'var(--card-transparent-hover)'}
+                  onMouseLeave={(e) => e.currentTarget.style.backgroundColor = 'var(--card-transparent)'}
+                >
+                  <CardHeader>
+                    <CardTitle className="text-lg text-white">{web.title || 'Untitled Website'}</CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <p className="text-white/80 mb-4">{web.description}</p>
+                    {web.url && (
+                      <a
+                        href={formatUrl(web.url)}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-2 text-white hover:underline"
+                      >
+                        <ExternalLink className="h-4 w-4" />
+                        Kunjungi Website
+                      </a>
+                    )}
+                  </CardContent>
+                </Card>
+              ))}
+            </div>
+          )}
+        </div>
       </div>
     );
   }
 
   return (
-    <div className="container mx-auto px-4 py-8">
-      <h1 className="text-3xl font-bold mb-6">Bank Web AI</h1>
-      <p className="text-muted-foreground mb-8">Pilih kategori untuk melihat daftar website AI</p>
-      
-      {categories.length === 0 ? (
-        <Card>
-          <CardContent className="text-center py-8">
-            <Globe className="h-12 w-12 mx-auto mb-4 text-muted-foreground" />
-            <p className="text-muted-foreground">Belum ada kategori web tersedia</p>
-          </CardContent>
-        </Card>
-      ) : (
-        <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-          {categories.map((category) => (
-            <Card 
-              key={category.id} 
-              className="cursor-pointer hover:shadow-md transition-shadow"
-              onClick={() => handleCategoryClick(category)}
-            >
-              <CardHeader>
-                <CardTitle className="flex items-center gap-2">
-                  <Globe className="h-5 w-5" />
-                  {category.name}
-                </CardTitle>
-                <CardDescription>
-                  Klik untuk melihat website dalam kategori ini
-                </CardDescription>
-              </CardHeader>
-            </Card>
-          ))}
-        </div>
-      )}
+    <div className="min-h-screen" style={{ background: 'var(--gradient-hero)' }}>
+      <div className="container mx-auto px-4 py-8">
+        <h1 className="text-3xl font-bold mb-6 text-white">Bank Web AI</h1>
+        <p className="text-white/80 mb-8">Pilih kategori untuk melihat daftar website AI</p>
+        
+        {categories.length === 0 ? (
+          <Card style={{ background: 'var(--card-transparent)', border: 'none', backdropFilter: 'blur(10px)' }}>
+            <CardContent className="text-center py-8">
+              <Globe className="h-12 w-12 mx-auto mb-4 text-white/70" />
+              <p className="text-white/70">Belum ada kategori web tersedia</p>
+            </CardContent>
+          </Card>
+        ) : (
+          <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+            {categories.map((category) => (
+              <Card 
+                key={category.id} 
+                className="cursor-pointer transition-shadow"
+                style={{ background: 'var(--card-transparent)', border: 'none', backdropFilter: 'blur(10px)' }}
+                onClick={() => handleCategoryClick(category)}
+                onMouseEnter={(e) => e.currentTarget.style.backgroundColor = 'var(--card-transparent-hover)'}
+                onMouseLeave={(e) => e.currentTarget.style.backgroundColor = 'var(--card-transparent)'}
+              >
+                <CardHeader>
+                  <CardTitle className="flex items-center gap-2 text-white">
+                    <Globe className="h-5 w-5" />
+                    {category.name}
+                  </CardTitle>
+                  <CardDescription className="text-white/70">
+                    Klik untuk melihat website dalam kategori ini
+                  </CardDescription>
+                </CardHeader>
+              </Card>
+            ))}
+          </div>
+        )}
+      </div>
     </div>
   );
 };

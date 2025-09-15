@@ -66,27 +66,29 @@ const Dashboard = () => {
   }, []);
 
   const StatCard = ({ title, value, description }: { title: string; value: number; description: string }) => (
-    <Card>
+    <Card style={{ background: 'var(--card-transparent)', border: 'none', backdropFilter: 'blur(10px)' }}>
       <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-        <CardTitle className="text-sm font-medium">{title}</CardTitle>
+        <CardTitle className="text-sm font-medium text-white">{title}</CardTitle>
       </CardHeader>
       <CardContent>
-        <div className="text-2xl font-bold text-primary">{value}</div>
-        <p className="text-xs text-muted-foreground">{description}</p>
+        <div className="text-2xl font-bold text-white">{value}</div>
+        <p className="text-xs text-white/70">{description}</p>
       </CardContent>
     </Card>
   );
 
   return (
-    <div className="min-h-screen bg-background">
+    <div className="min-h-screen" style={{ background: 'var(--gradient-hero)' }}>
       <div className="container mx-auto px-4 py-8">
         <header className="mb-8 flex justify-between items-center">
-          <h1 className="text-4xl font-bold text-foreground">Asisten Guru</h1>
+          <h1 className="text-4xl font-bold text-white">Asisten Guru</h1>
           <Button 
             onClick={handleLogout}
-            variant="outline"
             size="sm"
-            className="flex items-center gap-2"
+            className="flex items-center gap-2 text-white border-white/30"
+            style={{ backgroundColor: 'var(--card-transparent)', backdropFilter: 'blur(10px)' }}
+            onMouseEnter={(e) => e.currentTarget.style.backgroundColor = 'var(--card-transparent-hover)'}
+            onMouseLeave={(e) => e.currentTarget.style.backgroundColor = 'var(--card-transparent)'}
           >
             <LogOut className="h-4 w-4" />
             Logout
@@ -96,7 +98,7 @@ const Dashboard = () => {
         <div className="grid gap-4 grid-cols-2">
           {loading ? (
             <>
-              <Card>
+              <Card style={{ background: 'var(--card-transparent)', border: 'none', backdropFilter: 'blur(10px)' }}>
                 <CardHeader>
                   <Skeleton className="h-4 w-32" />
                 </CardHeader>
@@ -105,7 +107,7 @@ const Dashboard = () => {
                   <Skeleton className="h-3 w-24" />
                 </CardContent>
               </Card>
-              <Card>
+              <Card style={{ background: 'var(--card-transparent)', border: 'none', backdropFilter: 'blur(10px)' }}>
                 <CardHeader>
                   <Skeleton className="h-4 w-32" />
                 </CardHeader>
@@ -114,7 +116,7 @@ const Dashboard = () => {
                   <Skeleton className="h-3 w-24" />
                 </CardContent>
               </Card>
-              <Card>
+              <Card style={{ background: 'var(--card-transparent)', border: 'none', backdropFilter: 'blur(10px)' }}>
                 <CardHeader>
                   <Skeleton className="h-4 w-32" />
                 </CardHeader>
@@ -123,7 +125,7 @@ const Dashboard = () => {
                   <Skeleton className="h-3 w-24" />
                 </CardContent>
               </Card>
-              <Card>
+              <Card style={{ background: 'var(--card-transparent)', border: 'none', backdropFilter: 'blur(10px)' }}>
                 <CardHeader>
                   <Skeleton className="h-4 w-32" />
                 </CardHeader>

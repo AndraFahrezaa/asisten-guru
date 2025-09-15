@@ -46,11 +46,11 @@ const Register = () => {
   };
 
   return (
-    <div className="min-h-screen bg-background flex items-center justify-center p-4">
-      <Card className="w-full max-w-md">
+    <div className="min-h-screen flex items-center justify-center p-4" style={{ background: 'var(--gradient-hero)' }}>
+      <Card className="w-full max-w-md" style={{ background: 'var(--card-transparent)', border: 'none', backdropFilter: 'blur(10px)' }}>
         <CardHeader className="text-center">
-          <CardTitle className="text-2xl font-bold">Register Akun Baru</CardTitle>
-          <CardDescription>
+          <CardTitle className="text-2xl font-bold text-white">Register Akun Baru</CardTitle>
+          <CardDescription className="text-white/80">
             Buat akun baru untuk mengakses Asisten Guru
           </CardDescription>
         </CardHeader>
@@ -81,16 +81,19 @@ const Register = () => {
             </div>
             <Button 
               type="submit" 
-              className="w-full bg-green-600 hover:bg-green-700 text-white"
+              className="w-full text-white"
+              style={{ backgroundColor: 'var(--button-purple)' }}
+              onMouseEnter={(e) => e.currentTarget.style.backgroundColor = 'var(--button-purple-hover)'}
+              onMouseLeave={(e) => e.currentTarget.style.backgroundColor = 'var(--button-purple)'}
               disabled={loading}
             >
               {loading ? 'Loading...' : 'Register'}
             </Button>
           </form>
           <div className="mt-4 text-center">
-            <p className="text-sm text-muted-foreground">
+            <p className="text-sm text-white/80">
               Sudah punya akun?{' '}
-              <Link to="/login" className="text-primary hover:underline">
+              <Link to="/login" className="text-white hover:underline font-medium">
                 Login di sini
               </Link>
             </p>

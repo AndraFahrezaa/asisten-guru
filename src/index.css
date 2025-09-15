@@ -41,10 +41,14 @@ All colors MUST be HSL.
     --gradient-hero: linear-gradient(135deg, #6a11cb, #2575fc);
     --gradient-card: linear-gradient(135deg, #7b2ff7, #4facfe);
     --gradient-footer: linear-gradient(135deg, #4a148c, #1a237e);
-    --button-purple: #6a11cb;
-    --button-purple-hover: #7c3aed;
+    --button-purple: #6a0dad;
+    --button-purple-hover: #1e90ff;
     --button-blue: #2575fc;
     --button-blue-hover: #3b82f6;
+    
+    /* Transparent card styles */
+    --card-transparent: rgba(255, 255, 255, 0.15);
+    --card-transparent-hover: rgba(255, 255, 255, 0.2);
 
     --sidebar-background: 0 0% 98%;
 
