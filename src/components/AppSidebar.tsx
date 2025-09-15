@@ -15,8 +15,8 @@ import {
 
 const menuItems = [
   { title: "Dashboard", url: "/", icon: Home },
-  { title: "Bank Prompt AI", url: "/prompt-bank", icon: FileText },
-  { title: "Bank Web AI", url: "/web-bank", icon: Globe },
+  { title: "Bank Prompt AI", url: "/dashboard/prompt-bank", icon: FileText },
+  { title: "Bank Web AI", url: "/dashboard/web-bank", icon: Globe },
 ];
 
 export function AppSidebar() {
