@@ -14,7 +14,7 @@ import {
 } from "@/components/ui/sidebar";
 
 const menuItems = [
-  { title: "Dashboard", url: "/", icon: Home },
+  { title: "Dashboard", url: "/dashboard", icon: Home },
   { title: "Bank Prompt AI", url: "/dashboard/prompt-bank", icon: FileText },
   { title: "Bank Web AI", url: "/dashboard/web-bank", icon: Globe },
 ];
