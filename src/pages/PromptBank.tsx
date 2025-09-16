@@ -169,16 +169,16 @@ const PromptBank = () => {
                     <CardTitle className="text-lg text-white">{prompt.title || 'Untitled Prompt'}</CardTitle>
                   </CardHeader>
                   <CardContent>
-                    <p className="text-white/80 whitespace-pre-wrap mb-4">{prompt.content}</p>
+                    <p className="text-white/80 whitespace-pre-wrap break-words mb-4">{prompt.content}</p>
                     <Button
                       size="sm"
                       onClick={() => handleCopyPrompt(prompt.content)}
-                      className="text-white border-white/30"
+                      className="text-white border-white/30 inline-flex items-center gap-2"
                       style={{ backgroundColor: 'var(--card-transparent)', backdropFilter: 'blur(10px)' }}
                       onMouseEnter={(e) => e.currentTarget.style.backgroundColor = 'var(--card-transparent-hover)'}
                       onMouseLeave={(e) => e.currentTarget.style.backgroundColor = 'var(--card-transparent)'}
                     >
-                      <Copy className="h-4 w-4 mr-2" />
+                      <Copy className="h-4 w-4" />
                       Salin Prompt
                     </Button>
                   </CardContent>
