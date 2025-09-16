@@ -2,8 +2,9 @@ import { useEffect, useState } from "react";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
-import { ArrowLeft, FileText } from "lucide-react";
+import { ArrowLeft, FileText, Copy } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
+import { useToast } from "@/hooks/use-toast";
 
 interface PromptCategory {
   id: string;
@@ -24,6 +25,7 @@ const PromptBank = () => {
   const [selectedCategory, setSelectedCategory] = useState<PromptCategory | null>(null);
   const [loading, setLoading] = useState(true);
   const [promptsLoading, setPromptsLoading] = useState(false);
+  const { toast } = useToast();
 
   useEffect(() => {
     fetchCategories();
@@ -71,6 +73,24 @@ const PromptBank = () => {
   const handleBackToCategories = () => {
     setSelectedCategory(null);
     setPrompts([]);
+  };
+
+  const handleCopyPrompt = async (content: string) => {
+    try {
+      await navigator.clipboard.writeText(content);
+      toast({
+        title: "Prompt berhasil disalin!",
+        description: "Prompt telah disalin ke clipboard Anda.",
+        duration: 2000,
+      });
+    } catch (error) {
+      toast({
+        title: "Gagal menyalin prompt",
+        description: "Terjadi kesalahan saat menyalin prompt.",
+        variant: "destructive",
+        duration: 2000,
+      });
+    }
   };
 
   if (loading) {
@@ -149,7 +169,18 @@ const PromptBank = () => {
                     <CardTitle className="text-lg text-white">{prompt.title || 'Untitled Prompt'}</CardTitle>
                   </CardHeader>
                   <CardContent>
-                    <p className="text-white/80 whitespace-pre-wrap">{prompt.content}</p>
+                    <p className="text-white/80 whitespace-pre-wrap mb-4">{prompt.content}</p>
+                    <Button
+                      size="sm"
+                      onClick={() => handleCopyPrompt(prompt.content)}
+                      className="text-white border-white/30"
+                      style={{ backgroundColor: 'var(--card-transparent)', backdropFilter: 'blur(10px)' }}
+                      onMouseEnter={(e) => e.currentTarget.style.backgroundColor = 'var(--card-transparent-hover)'}
+                      onMouseLeave={(e) => e.currentTarget.style.backgroundColor = 'var(--card-transparent)'}
+                    >
+                      <Copy className="h-4 w-4 mr-2" />
+                      Salin Prompt
+                    </Button>
                   </CardContent>
                 </Card>
               ))}
