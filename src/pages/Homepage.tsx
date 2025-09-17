@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
+import { BookOpen } from "lucide-react";
 
 const Homepage = () => {
   return (
@@ -15,7 +16,8 @@ const Homepage = () => {
           <div className="max-w-4xl w-full text-center space-y-12">
             {/* Hero Header */}
             <div className="space-y-6">
-              <h1 className="text-6xl md:text-7xl font-bold text-white mb-6">
+              <h1 className="text-6xl md:text-7xl font-bold text-white mb-6 flex items-center justify-center gap-4">
+                <BookOpen className="w-16 h-16 md:w-20 md:h-20" />
                 Asisten Guru
               </h1>
               <p className="text-xl md:text-2xl text-white/90 font-light max-w-3xl mx-auto leading-relaxed">
