@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import { Navigation } from "@/components/Navigation";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from "@/components/ui/carousel";
@@ -72,7 +72,9 @@ const Homepage = () => {
   ];
 
   return (
-    <div className="min-h-screen bg-background">
+    <div className="min-h-screen">
+      <Navigation />
+      
       {/* Hero Section */}
       <div className="relative overflow-hidden">
         <div className="absolute inset-0" style={{ background: 'var(--gradient-hero)' }}></div>
@@ -106,40 +108,12 @@ const Homepage = () => {
                 </p>
               </div>
             </div>
-
-            {/* Call to Action Buttons */}
-            <div className="flex flex-col sm:flex-row gap-4 justify-center items-center pt-4">
-              <Button 
-                asChild 
-                size="lg" 
-                className="w-full sm:w-auto h-12 px-8 text-lg font-semibold rounded-full text-white border-0 transition-all duration-300 hover:opacity-90"
-                style={{ 
-                  backgroundColor: 'var(--button-purple)',
-                }}
-              >
-                <Link to="/login">
-                  Login
-                </Link>
-              </Button>
-              <Button 
-                asChild 
-                size="lg" 
-                className="w-full sm:w-auto h-12 px-8 text-lg font-semibold rounded-full text-white border-0 transition-all duration-300 hover:opacity-90"
-                style={{ 
-                  backgroundColor: 'var(--button-blue)',
-                }}
-              >
-                <Link to="/register">
-                  Daftar Akun Baru
-                </Link>
-              </Button>
-            </div>
           </div>
         </div>
       </div>
 
       {/* AI Benefits Slider Section */}
-      <section className="py-16 px-4 bg-gradient-to-br from-primary to-secondary">
+      <section className="py-16 px-4" style={{ background: 'var(--gradient-card)' }}>
         <div className="max-w-6xl mx-auto">
           <h2 className="text-4xl font-bold text-white text-center mb-12">
             Manfaat AI untuk Guru Modern
@@ -149,7 +123,7 @@ const Homepage = () => {
             <CarouselContent>
               {sliderData.map((slide) => (
                 <CarouselItem key={slide.id} className="md:basis-1/2 lg:basis-1/3">
-                  <Card className="mx-2 bg-white/10 backdrop-blur border-white/20">
+                  <Card className="mx-2 bg-white/10 backdrop-blur border-white/20 hover:bg-white/15 transition-all">
                     <CardContent className="p-6">
                       <div className="aspect-video bg-white/20 rounded-lg mb-4 flex items-center justify-center">
                         <BookOpen className="w-16 h-16 text-white/80" />
@@ -172,34 +146,35 @@ const Homepage = () => {
       </section>
 
       {/* Articles Section */}
-      <section className="py-16 px-4 bg-muted/30">
+      <section className="py-16 px-4 bg-gradient-to-br from-primary to-secondary">
         <div className="max-w-6xl mx-auto">
-          <h2 className="text-4xl font-bold text-foreground text-center mb-12">
+          <h2 className="text-4xl font-bold text-white text-center mb-12">
             Artikel Tentang AI untuk Guru
           </h2>
           
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
             {articlesData.map((article) => (
-              <Card key={article.id} className="hover:shadow-lg transition-shadow">
+              <Card key={article.id} className="bg-white/10 backdrop-blur border-white/20 hover:bg-white/15 transition-all">
                 <CardHeader>
-                  <CardTitle className="text-lg leading-tight">
+                  <CardTitle className="text-lg leading-tight text-white">
                     {article.title}
                   </CardTitle>
                 </CardHeader>
                 <CardContent>
-                  <p className="text-muted-foreground mb-4 leading-relaxed">
+                  <p className="text-white/90 mb-4 leading-relaxed">
                     {article.summary}
                   </p>
                   
                   <div className="flex items-center justify-between">
-                    <div className="flex items-center gap-2 text-sm text-muted-foreground">
+                    <div className="flex items-center gap-2 text-sm text-white/80">
                       <Clock className="w-4 h-4" />
                       {article.readTime}
                     </div>
                     
                     <Button 
                       size="sm" 
-                      className="bg-primary hover:bg-primary/90 text-primary-foreground"
+                      className="bg-white/20 hover:bg-white/30 text-white border-white/30"
+                      variant="outline"
                     >
                       Baca Selengkapnya
                     </Button>
@@ -212,33 +187,33 @@ const Homepage = () => {
       </section>
 
       {/* News Section */}
-      <section className="py-16 px-4 bg-background">
+      <section className="py-16 px-4" style={{ background: 'var(--gradient-footer)' }}>
         <div className="max-w-6xl mx-auto">
-          <h2 className="text-4xl font-bold text-foreground text-center mb-12">
+          <h2 className="text-4xl font-bold text-white text-center mb-12">
             Berita & Hot News
           </h2>
           
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
             {newsData.map((news) => (
-              <Card key={news.id} className="hover:shadow-lg transition-shadow">
+              <Card key={news.id} className="bg-white/10 backdrop-blur border-white/20 hover:bg-white/15 transition-all">
                 <CardContent className="p-6">
-                  <div className="text-sm text-muted-foreground mb-3 flex items-center gap-2">
+                  <div className="text-sm text-white/80 mb-3 flex items-center gap-2">
                     <Clock className="w-4 h-4" />
                     {news.date}
                   </div>
                   
-                  <h3 className="text-lg font-semibold mb-3 leading-tight">
+                  <h3 className="text-lg font-semibold mb-3 leading-tight text-white">
                     {news.title}
                   </h3>
                   
-                  <p className="text-muted-foreground mb-4 leading-relaxed">
+                  <p className="text-white/90 mb-4 leading-relaxed">
                     {news.summary}
                   </p>
                   
                   <Button 
                     size="sm" 
                     variant="outline" 
-                    className="w-full flex items-center gap-2"
+                    className="w-full flex items-center gap-2 bg-white/20 hover:bg-white/30 text-white border-white/30"
                   >
                     Lihat Berita
                     <ExternalLink className="w-4 h-4" />
