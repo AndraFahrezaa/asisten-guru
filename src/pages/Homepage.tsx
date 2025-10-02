@@ -3,8 +3,34 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from "@/components/ui/carousel";
 import { BookOpen, Clock, ExternalLink } from "lucide-react";
+import { useEffect, useState } from "react";
+import { supabase } from "@/integrations/supabase/client";
+
+interface Article {
+  id: string;
+  judul: string | null;
+  isi: string | null;
+  penulis: string | null;
+}
 
 const Homepage = () => {
+  const [articles, setArticles] = useState<Article[]>([]);
+
+  useEffect(() => {
+    const fetchArticles = async () => {
+      const { data, error } = await supabase
+        .from('artikel' as any)
+        .select('id, judul, isi, penulis')
+        .order('created_at', { ascending: false });
+      
+      if (data && !error) {
+        setArticles(data as unknown as Article[]);
+      }
+    };
+    
+    fetchArticles();
+  }, []);
+
   // Sample data for slider
   const sliderData = [
     {
@@ -27,47 +53,19 @@ const Homepage = () => {
     }
   ];
 
-  // Sample articles data
-  const articlesData = [
-    {
-      id: 1,
-      title: "Cara Menggunakan ChatGPT untuk Membuat Soal Ujian",
-      summary: "Panduan lengkap menggunakan AI untuk membuat soal ujian yang berkualitas dengan berbagai tingkat kesulitan.",
-      readTime: "5 menit"
-    },
-    {
-      id: 2,
-      title: "AI Tools Terbaik untuk Manajemen Kelas Digital",
-      summary: "Eksplorasi berbagai tools AI yang dapat membantu guru mengelola kelas digital dengan lebih efektif.",
-      readTime: "7 menit"
-    },
-    {
-      id: 3,
-      title: "Membuat Media Pembelajaran Interaktif dengan AI",
-      summary: "Tutorial step-by-step menggunakan AI untuk menciptakan media pembelajaran yang menarik dan interaktif.",
-      readTime: "10 menit"
-    }
-  ];
-
-  // Sample news data
+  // News data
   const newsData = [
     {
       id: 1,
-      title: "Kemendikbud Luncurkan Program AI untuk Pendidikan 2024",
-      date: "15 Desember 2024",
-      summary: "Inisiatif baru pemerintah untuk mengintegrasikan AI dalam sistem pendidikan nasional."
+      title: "AI dalam Pendidikan: Revolusi Pembelajaran Menuju Masa Depan yang Lebih Cerdas",
+      summary: "Ketua Pusat Artificial Intelligence Institut Teknologi Bandung (ITB), Nugraha Priya Utama, S.T., M.A., Ph.D., mengatakan bahwa peran AI dalam pendidikan untuk personalized pengalaman belajar, meningkatkan efisiensi, meningkatkan aksesibilitas, serta...",
+      url: "https://itb.ac.id/berita/ai-dalam-pendidikan-revolusi-pembelajaran-menuju-masa-depan-yang-lebih-cerdas/61183"
     },
     {
       id: 2,
-      title: "OpenAI Rilis ChatGPT Edu Khusus untuk Sektor Pendidikan",
-      date: "10 Desember 2024",
-      summary: "Platform AI khusus pendidikan dengan fitur keamanan dan kontrol konten yang ditingkatkan."
-    },
-    {
-      id: 3,
-      title: "Penelitian: AI Tingkatkan Efektivitas Pembelajaran hingga 40%",
-      date: "5 Desember 2024",
-      summary: "Studi terbaru menunjukkan dampak positif penggunaan AI dalam proses belajar mengajar."
+      title: "10 Aplikasi Kecerdasan Buatan (AI) Gratis yang Mempermudah Guru dalam Membuat Media Pembelajaran",
+      summary: "Di era teknologi informasi yang terus berkembang, pendidikan telah menjadi salah satu sektor yang paling terpengaruh. Salah satu inovasi terbesar yang memengaruhi dunia pendidikan adalah penggunaan kecerdasan buatan (AI) untuk membuat media pembelajaran yang lebih menarik dan...",
+      url: "https://guruinovatif.id/artikel/10-aplikasi-kecerdasan-buatan-ai-gratis-yang-mempermudah-guru-dalam-membuat-media-pembelajaran"
     }
   ];
 
@@ -152,32 +150,23 @@ const Homepage = () => {
             Artikel Tentang AI untuk Guru
           </h2>
           
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {articlesData.map((article) => (
-              <Card key={article.id} className="bg-white/10 backdrop-blur border-white/20 hover:bg-white/15 transition-all">
+          <div className="grid md:grid-cols-2 gap-6">
+            {articles.map((article) => (
+              <Card key={article.id} className="bg-white/10 backdrop-blur border-white/20 hover:bg-white/15 transition-all shadow-lg rounded-xl">
                 <CardHeader>
-                  <CardTitle className="text-lg leading-tight text-white">
-                    {article.title}
+                  <CardTitle className="text-xl leading-tight text-white">
+                    {article.judul}
                   </CardTitle>
                 </CardHeader>
-                <CardContent>
-                  <p className="text-white/90 mb-4 leading-relaxed">
-                    {article.summary}
+                <CardContent className="space-y-4">
+                  <p className="text-white/90 leading-relaxed line-clamp-3">
+                    {article.isi}
                   </p>
                   
-                  <div className="flex items-center justify-between">
-                    <div className="flex items-center gap-2 text-sm text-white/80">
-                      <Clock className="w-4 h-4" />
-                      {article.readTime}
-                    </div>
-                    
-                    <Button 
-                      size="sm" 
-                      className="bg-white/20 hover:bg-white/30 text-white border-white/30"
-                      variant="outline"
-                    >
-                      Baca Selengkapnya
-                    </Button>
+                  <div className="flex items-center justify-between pt-2">
+                    <p className="text-sm text-white/80">
+                      Penulis: {article.penulis}
+                    </p>
                   </div>
                 </CardContent>
               </Card>
@@ -193,30 +182,26 @@ const Homepage = () => {
             Berita & Hot News
           </h2>
           
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="grid md:grid-cols-2 gap-6">
             {newsData.map((news) => (
-              <Card key={news.id} className="bg-white/10 backdrop-blur border-white/20 hover:bg-white/15 transition-all">
+              <Card key={news.id} className="bg-white/10 backdrop-blur border-white/20 hover:bg-white/15 transition-all shadow-lg rounded-xl">
                 <CardContent className="p-6">
-                  <div className="text-sm text-white/80 mb-3 flex items-center gap-2">
-                    <Clock className="w-4 h-4" />
-                    {news.date}
-                  </div>
-                  
-                  <h3 className="text-lg font-semibold mb-3 leading-tight text-white">
+                  <h3 className="text-xl font-semibold mb-4 leading-tight text-white">
                     {news.title}
                   </h3>
                   
-                  <p className="text-white/90 mb-4 leading-relaxed">
+                  <p className="text-white/90 mb-6 leading-relaxed">
                     {news.summary}
                   </p>
                   
                   <Button 
-                    size="sm" 
-                    variant="outline" 
-                    className="w-full flex items-center gap-2 bg-white/20 hover:bg-white/30 text-white border-white/30"
+                    asChild
+                    className="w-full bg-blue-600 hover:bg-blue-700 text-white"
                   >
-                    Lihat Berita
-                    <ExternalLink className="w-4 h-4" />
+                    <a href={news.url} target="_blank" rel="noopener noreferrer" className="flex items-center justify-center gap-2">
+                      Baca Selengkapnya
+                      <ExternalLink className="w-4 h-4" />
+                    </a>
                   </Button>
                 </CardContent>
               </Card>
