@@ -185,24 +185,26 @@ const Homepage = () => {
           <div className="grid md:grid-cols-2 gap-6">
             {newsData.map((news) => (
               <Card key={news.id} className="bg-white/10 backdrop-blur border-white/20 hover:bg-white/15 transition-all shadow-lg rounded-xl">
-                <CardContent className="p-6">
+                <CardContent className="p-6 flex flex-col h-full">
                   <h3 className="text-xl font-semibold mb-4 leading-tight text-white">
                     {news.title}
                   </h3>
                   
-                  <p className="text-white/90 mb-6 leading-relaxed">
+                  <p className="text-white/90 mb-6 leading-relaxed flex-grow">
                     {news.summary}
                   </p>
                   
-                  <Button 
-                    asChild
-                    className="w-full bg-blue-600 hover:bg-blue-700 text-white"
-                  >
-                    <a href={news.url} target="_blank" rel="noopener noreferrer" className="flex items-center justify-center gap-2">
-                      Baca Selengkapnya
-                      <ExternalLink className="w-4 h-4" />
-                    </a>
-                  </Button>
+                  <div className="flex justify-center">
+                    <Button 
+                      asChild
+                      className="bg-blue-600 hover:bg-blue-700 text-white px-8"
+                    >
+                      <a href={news.url} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2">
+                        Baca Selengkapnya
+                        <ExternalLink className="w-4 h-4" />
+                      </a>
+                    </Button>
+                  </div>
                 </CardContent>
               </Card>
             ))}
