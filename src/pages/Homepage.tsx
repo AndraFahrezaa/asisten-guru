@@ -1,38 +1,14 @@
 import { Navigation } from "@/components/Navigation";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent } from "@/components/ui/card";
 import { Carousel, CarouselContent, CarouselItem, CarouselApi } from "@/components/ui/carousel";
 import { BookOpen, ExternalLink } from "lucide-react";
 import { useEffect, useState } from "react";
-import { supabase } from "@/integrations/supabase/client";
 import Autoplay from "embla-carousel-autoplay";
 
-interface Article {
-  id: string;
-  judul: string | null;
-  isi: string | null;
-  penulis: string | null;
-}
-
 const Homepage = () => {
-  const [articles, setArticles] = useState<Article[]>([]);
   const [api, setApi] = useState<CarouselApi>();
   const [current, setCurrent] = useState(0);
-
-  useEffect(() => {
-    const fetchArticles = async () => {
-      const { data, error } = await supabase
-        .from('artikel' as any)
-        .select('id, judul, isi, penulis')
-        .order('created_at', { ascending: false });
-      
-      if (data && !error) {
-        setArticles(data as unknown as Article[]);
-      }
-    };
-    
-    fetchArticles();
-  }, []);
 
   useEffect(() => {
     if (!api) return;
@@ -63,6 +39,40 @@ const Homepage = () => {
       title: "Analisis Data Siswa",
       description: "Dapatkan insight mendalam tentang progress dan kebutuhan belajar siswa melalui analisis AI.",
       image: "https://i.ibb.co.com/bgpxHZX1/Multitasking-1.jpg"
+    }
+  ];
+
+  // Static articles data
+  const articlesData = [
+    {
+      id: 1,
+      title: "AI Sebagai Asisten Pribadi Guru di Kelas",
+      content: "Artificial Intelligence (AI) kini dapat berperan sebagai asisten pribadi guru di kelas. Dengan bantuan AI, guru dapat mengelola jadwal, menyiapkan materi pelajaran, hingga memberikan rekomendasi sumber belajar tambahan.",
+      image: "https://img.freepik.com/free-vector/teacher-concept-illustration_114360-1636.jpg"
+    },
+    {
+      id: 2,
+      title: "AI untuk Memberikan Feedback Otomatis kepada Siswa",
+      content: "AI mampu memberikan umpan balik otomatis terhadap tugas atau latihan siswa. Sistem berbasis AI bisa langsung memberikan penilaian, menjelaskan jawaban yang benar, serta memberikan saran perbaikan.",
+      image: "https://undraw.co/api/illustrations/random"
+    },
+    {
+      id: 3,
+      title: "Cara AI Membantu Menyusun Soal Ujian",
+      content: "Guru sering membutuhkan waktu lama untuk menyusun soal ujian. Dengan AI, soal dapat dibuat secara otomatis sesuai tingkat kesulitan, topik, atau kurikulum yang dipilih.",
+      image: "https://img.freepik.com/free-vector/quiz-time-neon-sign_52683-46980.jpg"
+    },
+    {
+      id: 4,
+      title: "Menggunakan AI untuk Menganalisis Gaya Belajar Siswa",
+      content: "AI bisa menganalisis pola belajar siswa berdasarkan data aktivitas mereka. Dengan analisis ini, guru bisa memberikan metode pengajaran yang sesuai sehingga hasil belajar lebih maksimal.",
+      image: "https://img.freepik.com/free-vector/data-analysis-concept_114360-921.jpg"
+    },
+    {
+      id: 5,
+      title: "Pemanfaatan AI untuk Membuat RPP Lebih Cepat",
+      content: "AI dapat membantu menyusun RPP dengan cepat berdasarkan kompetensi dasar, indikator pencapaian, dan tujuan pembelajaran yang diinput.",
+      image: "https://img.freepik.com/free-vector/project-planning-concept-illustration_114360-1572.jpg"
     }
   ];
 
@@ -193,23 +203,31 @@ const Homepage = () => {
             Artikel Tentang AI untuk Guru
           </h2>
           
-          <div className="grid md:grid-cols-2 gap-6">
-            {articles.map((article) => (
-              <Card key={article.id} className="bg-white/10 backdrop-blur border-white/20 hover:bg-white/15 transition-all shadow-lg rounded-xl">
-                <CardHeader>
-                  <CardTitle className="text-xl leading-tight text-white">
-                    {article.judul}
-                  </CardTitle>
-                </CardHeader>
-                <CardContent className="space-y-4">
-                  <p className="text-white/90 leading-relaxed line-clamp-3">
-                    {article.isi}
-                  </p>
-                  
-                  <div className="flex items-center justify-between pt-2">
-                    <p className="text-sm text-white/80">
-                      Penulis: {article.penulis}
-                    </p>
+          <div className="space-y-8">
+            {articlesData.map((article, index) => (
+              <Card key={article.id} className="bg-white/10 backdrop-blur border-white/20 shadow-lg rounded-xl overflow-hidden">
+                <CardContent className="p-0">
+                  <div className={`grid md:grid-cols-2 gap-0 ${index % 2 === 1 ? 'md:flex-row-reverse' : ''}`}>
+                    {/* Image */}
+                    <div className={`${index % 2 === 1 ? 'md:order-2' : 'md:order-1'}`}>
+                      <div className="w-full h-64 md:h-full">
+                        <img 
+                          src={article.image} 
+                          alt={article.title}
+                          className="w-full h-full object-cover"
+                        />
+                      </div>
+                    </div>
+                    
+                    {/* Content */}
+                    <div className={`p-8 flex flex-col justify-center ${index % 2 === 1 ? 'md:order-1' : 'md:order-2'}`}>
+                      <h3 className="text-2xl font-bold text-white mb-4">
+                        {article.title}
+                      </h3>
+                      <p className="text-white/90 leading-relaxed text-lg">
+                        {article.content}
+                      </p>
+                    </div>
                   </div>
                 </CardContent>
               </Card>
