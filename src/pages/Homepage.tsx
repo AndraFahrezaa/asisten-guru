@@ -145,21 +145,21 @@ const Homepage = () => {
           >
             <CarouselContent>
               {sliderData.map((slide) => (
-                <CarouselItem key={slide.id}>
-                  <Card className="bg-white/10 backdrop-blur border-white/20 shadow-lg rounded-xl overflow-hidden">
+                <CarouselItem key={slide.id} className="md:basis-1/2 lg:basis-1/3">
+                  <Card className="mx-2 bg-white/10 backdrop-blur border-white/20 shadow-lg rounded-xl overflow-hidden">
                     <CardContent className="p-0">
                       <div className="w-full aspect-video overflow-hidden">
                         <img 
                           src={slide.image} 
                           alt={slide.title}
-                          className="w-full h-full object-cover rounded-t-xl"
+                          className="w-full h-full object-cover"
                         />
                       </div>
-                      <div className="p-8">
-                        <h3 className="text-2xl font-semibold text-white mb-4">
+                      <div className="p-6">
+                        <h3 className="text-xl font-semibold text-white mb-3">
                           {slide.title}
                         </h3>
-                        <p className="text-white/90 leading-relaxed text-lg">
+                        <p className="text-white/90 leading-relaxed">
                           {slide.description}
                         </p>
                       </div>
