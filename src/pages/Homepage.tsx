@@ -54,7 +54,7 @@ const Homepage = () => {
       id: 2,
       title: "AI untuk Memberikan Feedback Otomatis kepada Siswa",
       content: "AI mampu memberikan umpan balik otomatis terhadap tugas atau latihan siswa. Sistem berbasis AI bisa langsung memberikan penilaian, menjelaskan jawaban yang benar, serta memberikan saran perbaikan.",
-      image: "https://undraw.co/api/illustrations/random"
+      image: "https://img.freepik.com/premium-vector/aienhanced-curriculum-development-abstract-concept-vector-illustration_107173-94574.jpg"
     },
     {
       id: 3,
@@ -210,7 +210,7 @@ const Homepage = () => {
                   <div className={`grid md:grid-cols-2 gap-0 ${index % 2 === 1 ? 'md:flex-row-reverse' : ''}`}>
                     {/* Image */}
                     <div className={`${index % 2 === 1 ? 'md:order-2' : 'md:order-1'}`}>
-                      <div className="w-full h-64 md:h-full">
+                      <div className="w-full h-48 md:h-64">
                         <img 
                           src={article.image} 
                           alt={article.title}
