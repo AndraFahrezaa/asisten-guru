@@ -210,11 +210,11 @@ const Homepage = () => {
                   <div className={`grid md:grid-cols-2 gap-0 ${index % 2 === 1 ? 'md:flex-row-reverse' : ''}`}>
                     {/* Image */}
                     <div className={`${index % 2 === 1 ? 'md:order-2' : 'md:order-1'}`}>
-                      <div className="w-full h-48 md:h-64">
+                      <div className="w-full aspect-square">
                         <img 
                           src={article.image} 
                           alt={article.title}
-                          className="w-full h-full object-cover"
+                          className="w-full h-full object-contain bg-white/5"
                         />
                       </div>
                     </div>
