@@ -1,10 +1,11 @@
 import { Navigation } from "@/components/Navigation";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from "@/components/ui/carousel";
-import { BookOpen, Clock, ExternalLink } from "lucide-react";
+import { Carousel, CarouselContent, CarouselItem, CarouselApi } from "@/components/ui/carousel";
+import { BookOpen, ExternalLink } from "lucide-react";
 import { useEffect, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
+import Autoplay from "embla-carousel-autoplay";
 
 interface Article {
   id: string;
@@ -15,6 +16,8 @@ interface Article {
 
 const Homepage = () => {
   const [articles, setArticles] = useState<Article[]>([]);
+  const [api, setApi] = useState<CarouselApi>();
+  const [current, setCurrent] = useState(0);
 
   useEffect(() => {
     const fetchArticles = async () => {
@@ -31,25 +34,35 @@ const Homepage = () => {
     fetchArticles();
   }, []);
 
+  useEffect(() => {
+    if (!api) return;
+
+    setCurrent(api.selectedScrollSnap());
+
+    api.on("select", () => {
+      setCurrent(api.selectedScrollSnap());
+    });
+  }, [api]);
+
   // Sample data for slider
   const sliderData = [
     {
       id: 1,
       title: "Otomatisasi Penilaian",
       description: "AI membantu guru menghemat waktu dengan sistem penilaian otomatis yang akurat dan konsisten.",
-      image: "/api/placeholder/400/300"
+      image: "https://img.freepik.com/premium-vector/artificial-intelligence-vector-illustration-featuring-digital-brain-technology-engineering-with-programmer-analyzing-data-scientific_2175-30846.jpg"
     },
     {
       id: 2,
       title: "Personalisasi Pembelajaran",
       description: "Ciptakan materi pembelajaran yang disesuaikan dengan kebutuhan individu setiap siswa.",
-      image: "/api/placeholder/400/300"
+      image: "https://i.ibb.co.com/yn5RNZLn/7578078.jpg"
     },
     {
       id: 3,
       title: "Analisis Data Siswa",
       description: "Dapatkan insight mendalam tentang progress dan kebutuhan belajar siswa melalui analisis AI.",
-      image: "/api/placeholder/400/300"
+      image: "https://i.ibb.co.com/bgpxHZX1/Multitasking-1.jpg"
     }
   ];
 
@@ -117,29 +130,59 @@ const Homepage = () => {
             Manfaat AI untuk Guru Modern
           </h2>
           
-          <Carousel className="w-full">
+          <Carousel 
+            className="w-full"
+            setApi={setApi}
+            plugins={[
+              Autoplay({
+                delay: 4000,
+              }),
+            ]}
+            opts={{
+              align: "start",
+              loop: true,
+            }}
+          >
             <CarouselContent>
               {sliderData.map((slide) => (
-                <CarouselItem key={slide.id} className="md:basis-1/2 lg:basis-1/3">
-                  <Card className="mx-2 bg-white/10 backdrop-blur border-white/20 hover:bg-white/15 transition-all">
-                    <CardContent className="p-6">
-                      <div className="aspect-video bg-white/20 rounded-lg mb-4 flex items-center justify-center">
-                        <BookOpen className="w-16 h-16 text-white/80" />
+                <CarouselItem key={slide.id}>
+                  <Card className="bg-white/10 backdrop-blur border-white/20 shadow-lg rounded-xl overflow-hidden">
+                    <CardContent className="p-0">
+                      <div className="w-full aspect-video overflow-hidden">
+                        <img 
+                          src={slide.image} 
+                          alt={slide.title}
+                          className="w-full h-full object-cover rounded-t-xl"
+                        />
                       </div>
-                      <h3 className="text-xl font-semibold text-white mb-3">
-                        {slide.title}
-                      </h3>
-                      <p className="text-white/90 leading-relaxed">
-                        {slide.description}
-                      </p>
+                      <div className="p-8">
+                        <h3 className="text-2xl font-semibold text-white mb-4">
+                          {slide.title}
+                        </h3>
+                        <p className="text-white/90 leading-relaxed text-lg">
+                          {slide.description}
+                        </p>
+                      </div>
                     </CardContent>
                   </Card>
                 </CarouselItem>
               ))}
             </CarouselContent>
-            <CarouselPrevious className="text-white border-white/30 hover:bg-white/20" />
-            <CarouselNext className="text-white border-white/30 hover:bg-white/20" />
           </Carousel>
+
+          {/* Dot Navigation */}
+          <div className="flex justify-center gap-2 mt-6">
+            {sliderData.map((_, index) => (
+              <button
+                key={index}
+                onClick={() => api?.scrollTo(index)}
+                className={`w-3 h-3 rounded-full transition-all ${
+                  current === index ? "bg-blue-500 w-8" : "bg-gray-400"
+                }`}
+                aria-label={`Go to slide ${index + 1}`}
+              />
+            ))}
+          </div>
         </div>
       </section>
 
