@@ -198,19 +198,19 @@ const Homepage = () => {
 
       {/* Articles Section */}
       <section className="py-16 px-4 bg-gradient-to-br from-primary to-secondary">
-        <div className="max-w-6xl mx-auto">
+        <div className="max-w-5xl mx-auto">
           <h2 className="text-4xl font-bold text-white text-center mb-12">
             Artikel Tentang AI untuk Guru
           </h2>
           
-          <div className="space-y-8">
+          <div className="space-y-6">
             {articlesData.map((article, index) => (
               <Card key={article.id} className="bg-white/10 backdrop-blur border-white/20 shadow-lg rounded-xl overflow-hidden">
                 <CardContent className="p-0">
-                  <div className={`grid md:grid-cols-2 gap-0 ${index % 2 === 1 ? 'md:flex-row-reverse' : ''}`}>
+                  <div className={`flex flex-col md:flex-row ${index % 2 === 1 ? 'md:flex-row-reverse' : ''}`}>
                     {/* Image */}
-                    <div className={`${index % 2 === 1 ? 'md:order-2' : 'md:order-1'}`}>
-                      <div className="w-full aspect-square">
+                    <div className="w-full md:w-[40%] flex-shrink-0">
+                      <div className="w-full aspect-square md:h-full">
                         <img 
                           src={article.image} 
                           alt={article.title}
@@ -220,11 +220,11 @@ const Homepage = () => {
                     </div>
                     
                     {/* Content */}
-                    <div className={`p-8 flex flex-col justify-center ${index % 2 === 1 ? 'md:order-1' : 'md:order-2'}`}>
-                      <h3 className="text-2xl font-bold text-white mb-4">
+                    <div className="p-6 md:p-8 flex flex-col justify-center md:w-[60%]">
+                      <h3 className="text-xl md:text-2xl font-bold text-white mb-3">
                         {article.title}
                       </h3>
-                      <p className="text-white/90 leading-relaxed text-lg">
+                      <p className="text-white/90 leading-relaxed text-base md:text-lg">
                         {article.content}
                       </p>
                     </div>
