@@ -198,7 +198,7 @@ const Homepage = () => {
 
       {/* Articles Section */}
       <section className="py-16 px-4 bg-gradient-to-br from-primary to-secondary">
-        <div className="max-w-5xl mx-auto">
+        <div className="max-w-4xl mx-auto">
           <h2 className="text-4xl font-bold text-white text-center mb-12">
             Artikel Tentang AI untuk Guru
           </h2>
@@ -207,10 +207,10 @@ const Homepage = () => {
             {articlesData.map((article, index) => (
               <Card key={article.id} className="bg-white/10 backdrop-blur border-white/20 shadow-lg rounded-xl overflow-hidden">
                 <CardContent className="p-0">
-                  <div className={`flex flex-col md:flex-row ${index % 2 === 1 ? 'md:flex-row-reverse' : ''}`}>
+                  <div className={`flex flex-col ${index % 2 === 1 ? 'md:flex-row-reverse' : 'md:flex-row'}`}>
                     {/* Image */}
-                    <div className="w-full md:w-[40%] flex-shrink-0">
-                      <div className="w-full aspect-square md:h-full">
+                    <div className="w-full md:w-1/2 flex-shrink-0">
+                      <div className="w-full aspect-square">
                         <img 
                           src={article.image} 
                           alt={article.title}
@@ -220,11 +220,11 @@ const Homepage = () => {
                     </div>
                     
                     {/* Content */}
-                    <div className="p-6 md:p-8 flex flex-col justify-center md:w-[60%]">
-                      <h3 className="text-xl md:text-2xl font-bold text-white mb-3">
+                    <div className="p-6 flex flex-col justify-center md:w-1/2">
+                      <h3 className="text-xl font-bold text-white mb-3">
                         {article.title}
                       </h3>
-                      <p className="text-white/90 leading-relaxed text-base md:text-lg">
+                      <p className="text-white/90 leading-relaxed text-base">
                         {article.content}
                       </p>
                     </div>
