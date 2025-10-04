@@ -198,7 +198,7 @@ const Homepage = () => {
 
       {/* Articles Section */}
       <section className="py-16 px-4 bg-gradient-to-br from-primary to-secondary">
-        <div className="max-w-4xl mx-auto">
+        <div className="max-w-3xl mx-auto">
           <h2 className="text-4xl font-bold text-white text-center mb-12">
             Artikel Tentang AI untuk Guru
           </h2>
@@ -220,11 +220,11 @@ const Homepage = () => {
                     </div>
                     
                     {/* Content */}
-                    <div className="p-6 flex flex-col justify-center md:w-1/2">
-                      <h3 className="text-xl font-bold text-white mb-3">
+                    <div className="p-5 flex flex-col justify-center md:w-1/2">
+                      <h3 className="text-lg font-bold text-white mb-2">
                         {article.title}
                       </h3>
-                      <p className="text-white/90 leading-relaxed text-base">
+                      <p className="text-white/90 leading-relaxed text-sm">
                         {article.content}
                       </p>
                     </div>
