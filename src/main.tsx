@@ -3,43 +3,47 @@ import App from "./App.tsx";
 import "./index.css";
 import { supabase } from "@/integrations/supabase/client";
 
-// Function to check and redirect based on auth status
+// 🔹 Fungsi pengecekan login
 const checkAuthAndRedirect = (session: any) => {
   const currentPath = window.location.pathname;
-  
+
   if (session) {
-    // User is logged in - redirect to dashboard if not already there
-    if (currentPath === '/' || currentPath === '/login' || currentPath === '/register' || currentPath === '/tentang') {
-      window.location.href = '/dashboard/';
-      return false; // Don't render app, we're redirecting
+    // User login
+    if (
+      currentPath === "/" ||
+      currentPath === "/login" ||
+      currentPath === "/register" ||
+      currentPath === "/tentang"
+    ) {
+      window.location.href = "/dashboard/";
+      return false; // stop render, sedang redirect
     }
   } else {
-    // User is not logged in - redirect to homepage if trying to access dashboard
-    if (currentPath.startsWith('/dashboard')) {
-      window.location.href = '/';
-      return false; // Don't render app, we're redirecting
+    // User belum login
+    if (currentPath.startsWith("/dashboard")) {
+      window.location.href = "/";
+      return false;
     }
   }
-  return true; // OK to render app
+
+  return true; // aman untuk render app
 };
 
-// Initial auth check on page load
+// 🔹 Cek session saat halaman dimuat
 supabase.auth.getSession().then(({ data: { session } }) => {
   const shouldRender = checkAuthAndRedirect(session);
-  
+
   if (shouldRender) {
-    // Render the app
+    // Render app hanya jika tidak redirect
     createRoot(document.getElementById("root")!).render(<App />);
-    
-    // Listen for auth state changes
-    supabase.auth.onAuthStateChange((event, session) => {
-      if (event === 'SIGNED_IN') {
-        // User just logged in - redirect to dashboard
-        window.location.href = '/dashboard/';
-      } else if (event === 'SIGNED_OUT') {
-        // User just logged out - redirect to homepage
-        window.location.href = '/';
-      }
-    });
   }
+
+  // 🔹 Pantau perubahan login/logout
+  supabase.auth.onAuthStateChange((event, session) => {
+    if (event === "SIGNED_IN") {
+      window.location.href = "/dashboard/";
+    } else if (event === "SIGNED_OUT") {
+      window.location.href = "/";
+    }
+  });
 });
